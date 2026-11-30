@@ -11,7 +11,7 @@ RUN apk update && apk add --no-cache ca-certificates curl apache2 php85-apache2 
  && apk add --virtual=.build-dependencies openssl php85 php85-openssl php85-iconv php85-mbstring git \
  && ln -sf /usr/bin/php85 /usr/local/bin/php \
  && rm -f /var/www/localhost/htdocs/index.html \
- && curl -sSL https://getcomposer.org/download/2.5.1/composer.phar -o /usr/local/bin/composer \
+ && curl --compressed -sSL https://getcomposer.org/download/2.5.1/composer.phar -o /usr/local/bin/composer \
  && chmod +x /usr/local/bin/composer \
  && cd /var/www/localhost/htdocs \
  && composer install --no-dev \
